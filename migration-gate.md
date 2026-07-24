@@ -135,7 +135,7 @@ kubectl port-forward -n homelab svc/<app>-main <local-port>:<app-port>
 Every service with a `.fndhome` hostname needs a Traefik IngressRoute. No NPM for k3s services.
 
 - [ ] Add route to `k3s-proposed/ingress/fndhome-routes.yaml`
-- [ ] DNS A record in Technitium → `10.0.0.53`
+- [ ] DNS A record in Technitium → `<k3s-node-ip>`
 - [ ] Remove NPM proxy host for this service if one exists
 
 IngressRoute template:
@@ -198,6 +198,6 @@ Date: _______________
 [ ] Gate 4: Service name documented
 [ ] Gate 5: Runtime env confirmed post-deploy
 [ ] Gate 6: App responds and passes acceptance test
-[ ] Gate 7: Traefik IngressRoute applied, DNS → 10.0.0.53, NPM entry removed
+[ ] Gate 7: Traefik IngressRoute applied, DNS → <k3s-node-ip>, NPM entry removed
 [ ] Gate 8: Rollback revision recorded
 ```

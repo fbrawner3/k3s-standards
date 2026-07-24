@@ -54,7 +54,7 @@ controllers:
               name: <app>-secrets   # matches InfisicalStaticSecret target name
         env:
           # non-secret config stays here
-          DB_HOST: "10.0.0.51"
+          DB_HOST: "<raiden-ip>"
           TZ: America/Chicago
 ```
 

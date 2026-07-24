@@ -44,9 +44,9 @@ helm get manifest <app> -n homelab | grep '^kind:'
 
 ```bash
 # From Windows workstation (adjust path as needed)
-scp k3s-proposed/helm/<app>-values.yaml deploy-user@10.0.0.53:~/
+scp k3s-proposed/helm/<app>-values.yaml deploy-user@<k3s-node-ip>:~/
 # or for app-templates
-scp k3s-proposed/app-templates/<app>/values.yaml deploy-user@10.0.0.53:~/<app>-values.yaml
+scp k3s-proposed/app-templates/<app>/values.yaml deploy-user@<k3s-node-ip>:~/<app>-values.yaml
 ```
 
 ---

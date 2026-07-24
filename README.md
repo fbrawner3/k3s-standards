@@ -10,7 +10,7 @@
 4. MetalLB installed — apply `infra/metallb-pool.yaml` (verify IP range against router DHCP)
 5. cert-manager installed — apply `infra/cert-manager-issuers.yaml` (fill in DNS provider)
 6. **Infisical deployed and all secrets migrated** (first pod, before any app migrations)
-7. Confirm Ningguang IP on Raiden (`10.0.0.51`)
+7. Confirm Ningguang IP on Raiden (`<raiden-ip>`)
 
 ## Structure
 
@@ -40,7 +40,7 @@ legacy-kompose/         # Reference-only kompose export; do not deploy directly
 | n8n | Credentials via Infisical |
 | node-red | Stateful app-template deployment |
 | speedtest | `APP_KEY` via Infisical |
-| wordpress | DB on Yelan (MariaDB, 10.0.0.52) |
+| wordpress | DB on Yelan (MariaDB, <yelan-ip>) |
 | outline | Secrets via Infisical |
 | nocobase | DB on Ningguang (PostgreSQL) |
 | appsmith | Internal app/frontend builder at `build.fndhome`; MongoDB on Albedo; shared SMTP via `smtp-secrets` |
@@ -69,7 +69,7 @@ legacy-kompose/         # Reference-only kompose export; do not deploy directly
 | Nextcloud | nextcloud/nextcloud | External DB on Ningguang + `nextcloud-redis`. **Data migration required**: Nextcloud files are on Thoma local disk (`/thoma_volumes/nextcloud`) — must copy to Ceph PVC before cutover |
 | Gitea | gitea-charts/gitea | External DB on Ningguang + `redis-kaveh` cache |
 
-## NFS Volumes (Zhongli 10.0.0.10) — Verified from /etc/exports
+## NFS Volumes (Zhongli <zhongli-ip>) — Verified from /etc/exports
 
 | PVC | Export Path | Used By |
 |-----|-------------|---------|
@@ -99,7 +99,7 @@ Do not create long-lived app Secrets manually — use the InfisicalSecret operat
 ## Special Notes
 
 - `tdarr-node` runs inside the Tdarr pod with AMD GPU access via hostPath `/dev/dri`. No device plugin required.
-- `mediamtx` records RTMP ingest directly into `zhongli-media` raw storage and calls Tdarr Scan Find New when a stream ends. Public RTMP should map `cbc-rtmp.geekygramps.com:1935` to k3s node `10.0.0.53:31935`.
+- `mediamtx` records RTMP ingest directly into `zhongli-media` raw storage and calls Tdarr Scan Find New when a stream ends. Public RTMP should map `cbc-rtmp.geekygramps.com:1935` to k3s node `<k3s-node-ip>:31935`.
 - `syncthing` needs a dedicated LoadBalancer IP from the MetalLB pool.
 - `family-portal` nginx-configmap.yaml must be applied before the pod is deployed.
 - All Ceph PVCs assume StorageClass `ceph-rbd` — confirm the name matches the cluster.
